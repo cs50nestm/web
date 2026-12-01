@@ -334,6 +334,5 @@ candidate get_candidate(void)
     return new_candidate;
 }
 
--->
-
 ```
+-->
