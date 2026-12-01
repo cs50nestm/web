@@ -2,6 +2,109 @@
 
 ## Sorting and Searching Code-a-longs
 
+### linear.c
+```c
+// complete the linear search function
+
+#include <cs50.h>
+#include <stdio.h>
+
+#define NUMBERS_ON_CARD 24
+
+// function prototype
+bool linear_search(int arr[], int n, int size);
+
+// Numbers on bingo card
+int bingo_card[] = {7, 14, 4, 9, 6, 26, 22, 24, 20, 28, 40, 34, 36, 35, 58, 55, 46, 52, 49, 73, 68, 72, 74, 64};
+
+int main(void)
+{
+    // Prompt user for number
+    int number = get_int("Number: ");
+
+    if (linear_search(bingo_card, number, NUMBERS_ON_CARD))
+    {
+        printf("Found your number! Bingo!\n");
+    }
+    else
+    {
+        printf("Sorry better luck next time!\n");
+    }
+}
+
+bool linear_search(int arr[], int n, int size)
+{
+    // Complete linear search here, return true if found, false if not found
+    for (int i = 0; i < size; i++)
+    {
+        if (arr[i] == n)
+        {
+            // Found!
+            return true;
+        }
+    }
+
+    // No match so not found
+    return false;
+}
+```
+
+
+### binary.c
+```c
+// implement binary search function
+
+#include <cs50.h>
+#include <stdio.h>
+
+#define NUMBERS 9
+
+bool bin_search(int value, int values[], int size);
+
+int main(void)
+{
+    int arr[] = {2, 4, 6, 7, 8, 11, 14, 18, 20};
+
+    int target = get_int("Enter a number: ");
+
+    if (bin_search(target, arr, NUMBERS))
+    {
+        printf("Found\n");
+    }
+    else
+    {
+        printf("Not found!\n");
+    }
+}
+
+bool bin_search(int value, int values[], int size)
+{
+    // TODO
+    int min = 0;
+    int max = size - 1;
+
+    while (min <= max)
+    {
+        int middle = (min + max) / 2;
+
+        if (value == values[middle])
+        {
+            return true;
+        }
+        else if (value < values[middle])
+        {
+            max = middle - 1;
+        }
+        else
+        {
+            min = middle + 1;
+        }
+    }
+
+    return false;
+}
+```
+
 ### bubble.c
 ```c
 // complete the bubble_sort function
@@ -68,6 +171,7 @@ void bubble_sort(int arr[], int size)
 }
 ```
 
+<!--
 ### selection.c
 ```c
 // complete the selection_sort function
@@ -127,61 +231,6 @@ void selection_sort(int arr[], int size)
         arr[i] = arr[min];
         arr[min] = temp;
     }
-}
-```
-
-### binary.c
-```c
-// implement binary search function
-
-#include <cs50.h>
-#include <stdio.h>
-
-#define NUMBERS 9
-
-bool bin_search(int value, int values[], int size);
-
-int main(void)
-{
-    int arr[] = {2, 4, 6, 7, 8, 11, 14, 18, 20};
-
-    int target = get_int("Enter a number: ");
-
-    if (bin_search(target, arr, NUMBERS))
-    {
-        printf("Found\n");
-    }
-    else
-    {
-        printf("Not found!\n");
-    }
-}
-
-bool bin_search(int value, int values[], int size)
-{
-    // TODO
-    int min = 0;
-    int max = size - 1;
-
-    while (min <= max)
-    {
-        int middle = (min + max) / 2;
-
-        if (value == values[middle])
-        {
-            return true;
-        }
-        else if (value < values[middle])
-        {
-            max = middle - 1;
-        }
-        else
-        {
-            min = middle + 1;
-        }
-    }
-
-    return false;
 }
 ```
 
@@ -284,5 +333,7 @@ candidate get_candidate(void)
     // Return
     return new_candidate;
 }
+
+-->
 
 ```
