@@ -171,7 +171,7 @@ void bubble_sort(int arr[], int size)
 }
 ```
 
-<!--
+
 ### selection.c
 ```c
 // complete the selection_sort function
@@ -277,7 +277,7 @@ int max(int array[], int n)
     return max;
 }
 ```
-
+<!--
 ### candidates.c
 ```c
 #include <cs50.h>
